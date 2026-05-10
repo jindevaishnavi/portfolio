@@ -117,3 +117,10 @@ nav {
     background: #000;
 }
 
+.about {
+    font-size: 1.05rem;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 600px;
+}
