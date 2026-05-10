@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ data.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <span class="nav-name">{{ data.name }}</span>
+        <div class="nav-links">
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>{{ data.name }}</h1>
+        <h2>{{ data.role }}</h2>
+    </div>
+
+    <h3 id="skills">Skills</h3>
+    <ul>
+        {% for skill in data.skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3 id="projects">Projects</h3>
+    {% for project in data.projects %}
+    <div class="project">
+        <h4>{{ project.name }}</h4>
+        <p>{{ project.desc }}</p>
+    </div>
+    {% endfor %}
+
+    <h3 id="contact">Contact</h3>
+    <div class="contact">
+        <a href="mailto:{{ data.contact.email }}">Email</a>
+        <a href="{{ data.contact.linkedin }}" target="_blank">LinkedIn</a>
+        <a href="{{ data.contact.github }}" target="_blank">GitHub</a>
+    </div>
+
+</body>
+</html>
